@@ -3,7 +3,7 @@ import Foundation
 class ClaudeAPIService {
     private let apiKey: String
     private let endpoint = URL(string: "https://api.anthropic.com/v1/messages")!
-    private let model = "claude-sonnet-4-5-20250929"
+    private let model = "claude-sonnet-5-5"
     private let anthropicVersion = "2023-06-01"
 
     init(apiKey: String) {

@@ -75,7 +75,7 @@ class ClaudeAPIService {
 
             do {
                 let decoded = try JSONDecoder().decode(APIResponse.self, from: data)
-                guard let text = decoded.content.first?.text else {
+                guard let text = decoded.content.first(where: { $0.type == "text" })?.text else {
                     DispatchQueue.main.async { completion(.failure(APIError.noContent)) }
                     return
                 }

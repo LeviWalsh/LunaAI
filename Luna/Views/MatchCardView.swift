@@ -3,6 +3,7 @@ import SwiftUI
 /// The profile card Luna shares when she introduces a match (demo mode).
 struct MatchCardView: View {
     let match: DemoMatch
+    private let cardWidth: CGFloat = 230
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -10,7 +11,7 @@ struct MatchCardView: View {
                 Image(uiImage: match.image)
                     .resizable()
                     .aspectRatio(contentMode: .fill)
-                    .frame(width: 240, height: 300)
+                    .frame(width: cardWidth, height: 288)
                     .clipped()
 
                 LinearGradient(
@@ -18,7 +19,7 @@ struct MatchCardView: View {
                     startPoint: .center,
                     endPoint: .bottom
                 )
-                .frame(width: 240, height: 300)
+                .frame(width: cardWidth, height: 288)
 
                 VStack(alignment: .leading, spacing: 2) {
                     Text("\(match.name), \(match.age)")
@@ -51,7 +52,7 @@ struct MatchCardView: View {
                 .foregroundColor(Theme.gold)
             }
             .padding(14)
-            .frame(width: 240, alignment: .leading)
+            .frame(width: cardWidth, alignment: .leading)
             .background(Theme.surface)
         }
         .clipShape(RoundedRectangle(cornerRadius: 18))

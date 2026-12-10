@@ -58,8 +58,9 @@ struct RootView: View {
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(Theme.background)
-        .edgesIgnoringSafeArea(.all)
+        // Only the background bleeds under the Dynamic Island and home
+        // indicator. Content stays inside the safe area (and above the keyboard).
+        .background(Theme.background.ignoresSafeArea())
     }
 
     // MARK: - Shared Header

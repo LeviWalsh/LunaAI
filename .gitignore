@@ -1,0 +1,15 @@
+# Secrets (keep local only)
+Luna/Config.plist
+Luna/GoogleService-Info.plist
+.claude/settings.local.json
+.env
+.env.*
+
+# Xcode build output and per-user state
+build/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+
+# macOS
+.DS_Store

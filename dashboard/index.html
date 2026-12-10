@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luna Admin Dashboard</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: rgb(18, 18, 23);
+            color: white;
+            min-height: 100vh;
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 20px 32px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .header .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgb(209,173,64), rgb(230,199,97));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 18px;
+            color: black;
+        }
+
+        .header h1 {
+            font-size: 22px;
+            font-weight: 700;
+            color: rgb(209,173,64);
+        }
+
+        .header .subtitle {
+            font-size: 13px;
+            color: rgba(255,255,255,0.5);
+            margin-left: auto;
+        }
+
+        .stats-row {
+            display: flex;
+            gap: 20px;
+            padding: 24px 32px;
+            flex-wrap: wrap;
+        }
+
+        .stat-card {
+            background: rgb(33, 33, 41);
+            border-radius: 14px;
+            padding: 20px 28px;
+            flex: 1;
+            min-width: 180px;
+        }
+
+        .stat-card .label {
+            font-size: 13px;
+            color: rgba(255,255,255,0.5);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+
+        .stat-card .value {
+            font-size: 36px;
+            font-weight: 700;
+            color: rgb(209,173,64);
+        }
+
+        .stat-card .subtext {
+            font-size: 12px;
+            color: rgba(255,255,255,0.35);
+            margin-top: 4px;
+        }
+
+        .progress-section {
+            padding: 0 32px 24px;
+        }
+
+        .progress-bar-container {
+            background: rgb(33, 33, 41);
+            border-radius: 14px;
+            padding: 16px 24px;
+        }
+
+        .progress-bar-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .progress-bar-label span:first-child { color: rgba(255,255,255,0.6); }
+        .progress-bar-label span:last-child { color: rgb(209,173,64); font-weight: 600; }
+
+        .progress-bar {
+            height: 8px;
+            background: rgba(255,255,255,0.08);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-bar .fill {
+            height: 100%;
+            background: linear-gradient(90deg, rgb(209,173,64), rgb(230,199,97));
+            border-radius: 4px;
+            transition: width 0.5s ease;
+        }
+
+        .table-section {
+            padding: 0 32px 32px;
+        }
+
+        .table-section h2 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: rgba(255,255,255,0.8);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: rgb(33, 33, 41);
+            border-radius: 14px;
+            overflow: hidden;
+        }
+
+        th {
+            text-align: left;
+            padding: 14px 18px;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: rgba(255,255,255,0.4);
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+
+        td {
+            padding: 14px 18px;
+            font-size: 14px;
+            border-bottom: 1px solid rgba(255,255,255,0.04);
+            color: rgba(255,255,255,0.85);
+        }
+
+        tr:hover td { background: rgba(255,255,255,0.03); }
+
+        tr.clickable { cursor: pointer; }
+
+        .status-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .status-completed {
+            background: rgba(209,173,64,0.15);
+            color: rgb(230,199,97);
+        }
+
+        .status-inprogress {
+            background: rgba(255,255,255,0.08);
+            color: rgba(255,255,255,0.5);
+        }
+
+        .chat-history {
+            padding: 16px 18px;
+            background: rgb(25, 25, 32);
+        }
+
+        .chat-message {
+            display: flex;
+            margin-bottom: 8px;
+        }
+
+        .chat-message.luna { justify-content: flex-start; }
+        .chat-message.user { justify-content: flex-end; }
+
+        .chat-bubble {
+            max-width: 75%;
+            padding: 10px 14px;
+            border-radius: 16px;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+
+        .chat-message.luna .chat-bubble {
+            background: rgb(45, 45, 55);
+            color: rgba(255,255,255,0.85);
+            border-bottom-left-radius: 4px;
+        }
+
+        .chat-message.user .chat-bubble {
+            background: linear-gradient(135deg, rgb(209,173,64), rgb(230,199,97));
+            color: black;
+            border-bottom-right-radius: 4px;
+        }
+
+        .chat-timestamp {
+            font-size: 11px;
+            color: rgba(255,255,255,0.25);
+            text-align: center;
+            margin: 12px 0 6px;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 48px;
+            color: rgba(255,255,255,0.4);
+            font-size: 16px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 64px 32px;
+            color: rgba(255,255,255,0.3);
+        }
+
+        .empty-state .icon { font-size: 48px; margin-bottom: 16px; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="avatar">L</div>
+        <h1>Luna Dashboard</h1>
+        <div class="subtitle" id="lastUpdated">Connecting...</div>
+    </div>
+
+    <div class="stats-row">
+        <div class="stat-card">
+            <div class="label">Total Signups</div>
+            <div class="value" id="totalSignups">-</div>
+            <div class="subtext">All users who started onboarding</div>
+        </div>
+        <div class="stat-card">
+            <div class="label">Completed Onboarding</div>
+            <div class="value" id="completedCount">-</div>
+            <div class="subtext">Waitlist-ready users</div>
+        </div>
+        <div class="stat-card">
+            <div class="label">In Progress</div>
+            <div class="value" id="inProgressCount">-</div>
+            <div class="subtext">Still onboarding</div>
+        </div>
+    </div>
+
+    <div class="progress-section">
+        <div class="progress-bar-container">
+            <div class="progress-bar-label">
+                <span>Progress to 100 waitlist goal</span>
+                <span id="progressText">0 / 100</span>
+            </div>
+            <div class="progress-bar">
+                <div class="fill" id="progressFill" style="width: 0%"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="table-section">
+        <h2>Users</h2>
+        <div id="userTable">
+            <div class="loading">Loading users...</div>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

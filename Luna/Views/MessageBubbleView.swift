@@ -4,6 +4,14 @@ struct MessageBubbleView: View {
     let message: Message
 
     var body: some View {
+        if let note = message.systemNote {
+            SystemNoteView(text: note)
+        } else {
+            bubbleRow
+        }
+    }
+
+    private var bubbleRow: some View {
         HStack(alignment: .bottom, spacing: 8) {
             if message.sender == .luna {
                 lunaAvatar
@@ -11,7 +19,9 @@ struct MessageBubbleView: View {
                 Spacer(minLength: 60)
             }
 
-            if message.isImageMessage, let imageData = message.imageData,
+            if let match = message.matchCard {
+                MatchCardView(match: match)
+            } else if message.isImageMessage, let imageData = message.imageData,
                let uiImage = UIImage(data: imageData) {
                 imageBubble(uiImage: uiImage)
             } else {

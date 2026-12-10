@@ -3,6 +3,7 @@ import SwiftUI
 struct SideMenuView: View {
     @Binding var selectedPage: AppPage
     let onClose: () -> Void
+    var onRestartDemo: (() -> Void)? = nil
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -45,6 +46,28 @@ struct SideMenuView: View {
             .padding(.horizontal, 8)
 
             Spacer()
+
+            if let onRestartDemo = onRestartDemo {
+                Button(action: {
+                    onRestartDemo()
+                    onClose()
+                }) {
+                    HStack(spacing: 14) {
+                        Image(systemName: "arrow.counterclockwise")
+                            .font(.system(size: 18))
+                            .frame(width: 24)
+                        Text("Restart demo")
+                            .font(.system(size: 17))
+                        Spacer()
+                    }
+                    .foregroundColor(Theme.textSecondary)
+                    .padding(.horizontal, 16)
+                    .padding(.vertical, 12)
+                }
+                .buttonStyle(PlainButtonStyle())
+                .padding(.horizontal, 8)
+                .padding(.bottom, 40)
+            }
         }
         .frame(width: 280)
         .background(Theme.background)

@@ -7,7 +7,7 @@ struct RootView: View {
 
     var body: some View {
         Group {
-            if !viewModel.profile.phoneVerified {
+            if !viewModel.profile.phoneVerified && !DemoMode.isEnabled {
                 // Phone verification gate
                 PhoneVerificationView { phoneNumber in
                     viewModel.completePhoneVerification(phoneNumber: phoneNumber)
@@ -40,11 +40,15 @@ struct RootView: View {
 
                     // Side menu
                     if showMenu {
-                        SideMenuView(selectedPage: $selectedPage) {
-                            withAnimation(.easeInOut(duration: 0.25)) {
-                                showMenu = false
-                            }
-                        }
+                        SideMenuView(
+                            selectedPage: $selectedPage,
+                            onClose: {
+                                withAnimation(.easeInOut(duration: 0.25)) {
+                                    showMenu = false
+                                }
+                            },
+                            onRestartDemo: DemoMode.isEnabled ? viewModel.restartDemo : nil
+                        )
                         .transition(.move(edge: .leading))
                     }
                 }

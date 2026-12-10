@@ -36,6 +36,8 @@
 		A10000000000000000000027 /* WaveformView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000027 /* WaveformView.swift */; };
 		A10000000000000000000028 /* VoiceTranscriptView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000028 /* VoiceTranscriptView.swift */; };
 		A10000000000000000000029 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000029 /* Theme.swift */; };
+		A10000000000000000000040 /* DemoMode.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000040 /* DemoMode.swift */; };
+		A10000000000000000000041 /* MatchCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000041 /* MatchCardView.swift */; };
 		A10000000000000000000030 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000030 /* GoogleService-Info.plist */; };
 		A10000000000000000000031 /* FirebaseService.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000031 /* FirebaseService.swift */; };
 		A10000000000000000000032 /* PhoneVerificationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000032 /* PhoneVerificationView.swift */; };
@@ -75,6 +77,8 @@
 		B10000000000000000000029 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
 		B10000000000000000000030 /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 		B10000000000000000000031 /* FirebaseService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FirebaseService.swift; sourceTree = "<group>"; };
+		B10000000000000000000040 /* DemoMode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DemoMode.swift; sourceTree = "<group>"; };
+		B10000000000000000000041 /* MatchCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MatchCardView.swift; sourceTree = "<group>"; };
 		B10000000000000000000032 /* PhoneVerificationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneVerificationView.swift; sourceTree = "<group>"; };
 		C10000000000000000000001 /* Luna.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Luna.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -126,6 +130,7 @@
 				B10000000000000000000005 /* Message.swift */,
 				B10000000000000000000006 /* OnboardingState.swift */,
 				B10000000000000000000007 /* UserProfile.swift */,
+				B10000000000000000000040 /* DemoMode.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -154,6 +159,7 @@
 				B10000000000000000000027 /* WaveformView.swift */,
 				B10000000000000000000028 /* VoiceTranscriptView.swift */,
 				B10000000000000000000032 /* PhoneVerificationView.swift */,
+				B10000000000000000000041 /* MatchCardView.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -292,6 +298,8 @@
 				A10000000000000000000027 /* WaveformView.swift in Sources */,
 				A10000000000000000000028 /* VoiceTranscriptView.swift in Sources */,
 				A10000000000000000000029 /* Theme.swift in Sources */,
+				A10000000000000000000040 /* DemoMode.swift in Sources */,
+				A10000000000000000000041 /* MatchCardView.swift in Sources */,
 				A10000000000000000000031 /* FirebaseService.swift in Sources */,
 				A10000000000000000000032 /* PhoneVerificationView.swift in Sources */,
 			);

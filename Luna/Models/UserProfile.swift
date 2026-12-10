@@ -15,6 +15,10 @@ struct UserProfile: Codable {
     var phoneVerified: Bool = false
     var createdAt: Date = Date()
 
+    // Demo mode progress (mock match intros after onboarding)
+    var demoStage: DemoStage?
+    var demoMatchIndex: Int?
+
     var onboardingComplete: Bool {
         onboardingState == .completed
     }
